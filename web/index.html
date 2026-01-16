@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MQ Chat Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <div class="logo">MQ Chat <span class="badge">LAB</span></div>
+      <div class="user-controls">
+        <select id="user-select">
+          <option value="">ユーザー選択...</option>
+        </select>
+        <button id="btn-create-user" class="btn secondary">+ 新規ユーザー</button>
+      </div>
+      <div class="status-indicator">
+        <span class="dot"></span> オンライン
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="split-view">
+      <!-- Left: Chat Interface -->
+      <section class="pane chat-pane">
+        <div class="pane-header">
+          <h2>チャットルーム</h2>
+          <button id="btn-create-room" class="btn icon">+</button>
+        </div>
+
+        <div class="chat-layout">
+          <!-- Room List -->
+          <div class="room-list" id="room-list">
+            <!-- Items injected by JS -->
+          </div>
+
+          <!-- Chat Area -->
+          <div class="chat-area">
+            <div class="chat-header" id="current-room-header">ルームを選択してください</div>
+            <div class="messages-container" id="messages-container">
+              <!-- Messages injected by JS -->
+              <div class="empty-state">メッセージはまだありません。ルームに参加して会話を始めましょう。</div>
+            </div>
+            <div class="input-area">
+              <input type="text" id="message-input" placeholder="メッセージを入力..." disabled>
+              <button id="btn-send" disabled>送信</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: MQ Visualization -->
+      <section class="pane mq-pane">
+        <div class="pane-header">
+          <h2>MQ 内部状態 (Internals)</h2>
+          <div class="controls">
+            <label><input type="checkbox" id="chk-auto-ack" checked> Auto Ack</label>
+            <button id="btn-refresh-debug" class="btn small">更新</button>
+          </div>
+        </div>
+
+        <div class="mq-layout">
+          <div class="mq-section">
+            <h3>受信トレイ (Queue) <span class="badge" id="inbox-count">0</span></h3>
+            <div class="card-list" id="inbox-list">
+              <!-- Delivered Messages (Pending Ack) -->
+            </div>
+          </div>
+
+          <div class="mq-section">
+            <h3>グローバル Broker 状態</h3>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="label">Total Deliveries</div>
+                <div class="value" id="stat-deliveries">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="label">Total Messages</div>
+                <div class="value" id="stat-messages">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="label">DLQ Count</div>
+                <div class="value danger" id="stat-dlq">0</div>
+              </div>
+            </div>
+
+            <h4>キュー概要 (Queue Depths)</h4>
+            <div class="queue-bars" id="queue-bars">
+              <!-- Visualization of queue depths -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="modal-user" class="modal hidden">
+    <div class="modal-content">
+      <h3>ユーザー作成</h3>
+      <input type="text" id="new-user-name" placeholder="ユーザー名">
+      <div class="modal-actions">
+        <button id="btn-cancel-user" class="btn secondary">キャンセル</button>
+        <button id="btn-confirm-user" class="btn primary">作成</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-room" class="modal hidden">
+    <div class="modal-content">
+      <h3>ルーム作成</h3>
+      <input type="text" id="new-room-name" placeholder="ルーム名">
+      <div class="modal-actions">
+        <button id="btn-cancel-room" class="btn secondary">キャンセル</button>
+        <button id="btn-confirm-room" class="btn primary">作成</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+/target
+**/*.rs.bk
+test_db.json
+.DS_Store
+.env

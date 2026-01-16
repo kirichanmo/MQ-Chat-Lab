@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "mqchat-core",
+    "mqchat-server",
+    "mqchat-cli",
+]
+resolver = "2"
